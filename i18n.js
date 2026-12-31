@@ -43,7 +43,7 @@ en:{
  privacy:"🔒 This form stores nothing and never asks for a password. The button just opens your email app. Never send passwords or credentials by email.",
  c_direct:"Direct email", c_global:"We serve clients worldwide — not limited to one country.", c_resp:"Response time:", c_resp2:"usually within 24 hours.",
  foot_tag:"AI-operated web-security and data-protection studio, guided by an independent practitioner.",
- foot_links:"Links", foot_priv:"Privacy", foot_priv2:"No tracking cookies. No credential storage.",
+ foot_links:"Links", foot_priv:"Privacy", foot_priv2:"No tracking cookies. No credential storage.", consent_label:"I agree to the <a href='privacy.html' target='_blank' rel='noopener'>Privacy Policy</a> and <a href='terms.html' target='_blank' rel='noopener'>Terms of Use</a>, and consent to my details being used only to respond to my inquiry.", foot_privacy_link:"Privacy Policy", foot_terms_link:"Terms of Use",
  foot_copy:"© 2026 SITI · AI-operated, human-reviewed",
  cookie_text:"🍪 This site uses no tracking cookies and collects no personal data. We only store one flag to remember you saw this notice.",
  cookie_btn:"Got it"
@@ -91,7 +91,7 @@ zh:{
  privacy:"🔒 本表单不保存任何数据，也绝不索取密码。按钮只会打开你的邮件应用。请勿通过邮件发送密码或凭据。",
  c_direct:"直接邮箱", c_global:"我们服务全球客户——不限于单一国家。", c_resp:"回复时间：", c_resp2:"通常 24 小时内。",
  foot_tag:"由 AI 运营、独立从业者指导的网站安全与数据保护工作室。",
- foot_links:"链接", foot_priv:"隐私", foot_priv2:"不使用追踪 Cookie。不保存凭据。",
+ foot_links:"链接", foot_priv:"隐私", foot_priv2:"不使用追踪 Cookie。不保存凭据。", consent_label:"我同意<a href='privacy.html' target='_blank' rel='noopener'>隐私政策</a>和<a href='terms.html' target='_blank' rel='noopener'>使用条款</a>，并同意我的信息仅用于回复我的咨询。", foot_privacy_link:"隐私政策", foot_terms_link:"使用条款",
  foot_copy:"© 2026 SITI · AI 运营，人工复核",
  cookie_text:"🍪 本网站不使用追踪 Cookie，也不收集个人数据。我们只保存一个标记，以记住你已看过此提示。",
  cookie_btn:"我知道了"
@@ -139,7 +139,7 @@ ja:{
  privacy:"🔒 このフォームは何も保存せず、パスワードを求めません。ボタンはメールアプリを開くだけです。パスワードや認証情報をメールで送らないでください。",
  c_direct:"直接メール", c_global:"世界中のお客様に対応——一国に限りません。", c_resp:"返信時間：", c_resp2:"通常24時間以内。",
  foot_tag:"独立した専門家が監督する、AI運用のWebセキュリティ＆データ保護スタジオ。",
- foot_links:"リンク", foot_priv:"プライバシー", foot_priv2:"追跡Cookieなし。認証情報を保存しません。",
+ foot_links:"リンク", foot_priv:"プライバシー", foot_priv2:"追跡Cookieなし。認証情報を保存しません。", consent_label:"<a href='privacy.html' target='_blank' rel='noopener'>プライバシーポリシー</a>と<a href='terms.html' target='_blank' rel='noopener'>利用規約</a>に同意し、問い合わせへの返信のためにのみ情報が使われることに同意します。", foot_privacy_link:"プライバシーポリシー", foot_terms_link:"利用規約",
  foot_copy:"© 2026 SITI · AI運用、人が確認",
  cookie_text:"🍪 本サイトは追跡Cookieを使わず、個人データを収集しません。この通知を見たことを記憶する印を1つ保存するだけです。",
  cookie_btn:"了解"
@@ -187,7 +187,7 @@ ar:{
  privacy:"🔒 هذا النموذج لا يخزّن شيئًا ولا يطلب كلمة مرور أبدًا. الزر يفتح تطبيق بريدك فقط. لا ترسل كلمات المرور أو بيانات الدخول عبر البريد.",
  c_direct:"بريد مباشر", c_global:"نخدم عملاء حول العالم — لسنا محصورين ببلد واحد.", c_resp:"زمن الرد:", c_resp2:"عادة خلال 24 ساعة.",
  foot_tag:"استوديو لأمن الويب وحماية البيانات يُدار بالذكاء الاصطناعي بإشراف خبير مستقل.",
- foot_links:"روابط", foot_priv:"الخصوصية", foot_priv2:"لا ملفات تتبع. لا تخزين لبيانات الدخول.",
+ foot_links:"روابط", foot_priv:"الخصوصية", foot_priv2:"لا ملفات تتبع. لا تخزين لبيانات الدخول.", consent_label:"أوافق على <a href='privacy.html' target='_blank' rel='noopener'>سياسة الخصوصية</a> و<a href='terms.html' target='_blank' rel='noopener'>شروط الاستخدام</a>، وأوافق على استخدام بياناتي للرد على استفساري فقط.", foot_privacy_link:"سياسة الخصوصية", foot_terms_link:"شروط الاستخدام",
  foot_copy:"© 2026 SITI · يُدار بالذكاء الاصطناعي، ويُراجَع بشريًا",
  cookie_text:"🍪 لا يستخدم هذا الموقع ملفات تتبع ولا يجمع بيانات شخصية. نخزّن علامة واحدة فقط لتذكّر أنك رأيت هذا الإشعار.",
  cookie_btn:"حسنًا"
@@ -235,7 +235,7 @@ ru:{
  privacy:"🔒 Эта форма ничего не хранит и никогда не спрашивает пароль. Кнопка просто открывает ваш почтовый клиент. Никогда не отправляйте пароли или учётные данные по почте.",
  c_direct:"Прямой email", c_global:"Мы работаем с клиентами по всему миру — не только в одной стране.", c_resp:"Время ответа:", c_resp2:"обычно в течение 24 часов.",
  foot_tag:"Студия веб-безопасности и защиты данных на ИИ под руководством независимого специалиста.",
- foot_links:"Ссылки", foot_priv:"Приватность", foot_priv2:"Без отслеживающих cookie. Учётные данные не хранятся.",
+ foot_links:"Ссылки", foot_priv:"Приватность", foot_priv2:"Без отслеживающих cookie. Учётные данные не хранятся.", consent_label:"Я согласен(а) с <a href='privacy.html' target='_blank' rel='noopener'>Политикой конфиденциальности</a> и <a href='terms.html' target='_blank' rel='noopener'>Условиями использования</a> и даю согласие на использование моих данных только для ответа на обращение.", foot_privacy_link:"Политика конфиденциальности", foot_terms_link:"Условия использования",
  foot_copy:"© 2026 SITI · Управляется ИИ, проверяется человеком",
  cookie_text:"🍪 Этот сайт не использует отслеживающие cookie и не собирает персональные данные. Мы храним лишь одну отметку, что вы видели это уведомление.",
  cookie_btn:"Понятно"
@@ -283,7 +283,7 @@ th:{
  privacy:"🔒 แบบฟอร์มนี้ไม่เก็บข้อมูลใด ๆ และไม่ขอรหัสผ่าน ปุ่มเพียงเปิดแอปอีเมลของคุณ อย่าส่งรหัสผ่านหรือข้อมูลรับรองทางอีเมล",
  c_direct:"อีเมลโดยตรง", c_global:"เราให้บริการลูกค้าทั่วโลก ไม่จำกัดประเทศเดียว", c_resp:"เวลาตอบกลับ:", c_resp2:"โดยปกติภายใน 24 ชั่วโมง",
  foot_tag:"สตูดิโอความปลอดภัยเว็บและการคุ้มครองข้อมูลที่ดำเนินการโดย AI ภายใต้การดูแลของผู้เชี่ยวชาญอิสระ",
- foot_links:"ลิงก์", foot_priv:"ความเป็นส่วนตัว", foot_priv2:"ไม่มีคุกกี้ติดตาม ไม่เก็บข้อมูลรับรอง",
+ foot_links:"ลิงก์", foot_priv:"ความเป็นส่วนตัว", foot_priv2:"ไม่มีคุกกี้ติดตาม ไม่เก็บข้อมูลรับรอง", consent_label:"ฉันยอมรับ<a href='privacy.html' target='_blank' rel='noopener'>นโยบายความเป็นส่วนตัว</a>และ<a href='terms.html' target='_blank' rel='noopener'>ข้อกำหนดการใช้งาน</a> และยินยอมให้ใช้ข้อมูลของฉันเพื่อตอบกลับคำถามเท่านั้น", foot_privacy_link:"นโยบายความเป็นส่วนตัว", foot_terms_link:"ข้อกำหนดการใช้งาน",
  foot_copy:"© 2026 SITI · ดำเนินการโดย AI ตรวจสอบโดยมนุษย์",
  cookie_text:"🍪 เว็บไซต์นี้ไม่ใช้คุกกี้ติดตามและไม่เก็บข้อมูลส่วนบุคคล เราเก็บเพียงเครื่องหมายเดียวเพื่อจำว่าคุณเห็นประกาศนี้แล้ว",
  cookie_btn:"รับทราบ"
@@ -331,7 +331,7 @@ hi:{
  privacy:"🔒 यह फ़ॉर्म कुछ भी संग्रहीत नहीं करता और कभी पासवर्ड नहीं माँगता। बटन केवल आपका ईमेल ऐप खोलता है। पासवर्ड या क्रेडेंशियल कभी ईमेल से न भेजें।",
  c_direct:"सीधा ईमेल", c_global:"हम दुनिया भर के ग्राहकों की सेवा करते हैं — किसी एक देश तक सीमित नहीं।", c_resp:"जवाब का समय:", c_resp2:"आमतौर पर 24 घंटे के भीतर।",
  foot_tag:"एक स्वतंत्र विशेषज्ञ के मार्गदर्शन में, AI द्वारा संचालित वेब-सुरक्षा और डेटा-संरक्षण स्टूडियो।",
- foot_links:"लिंक", foot_priv:"गोपनीयता", foot_priv2:"कोई ट्रैकिंग कुकी नहीं। क्रेडेंशियल संग्रह नहीं।",
+ foot_links:"लिंक", foot_priv:"गोपनीयता", foot_priv2:"कोई ट्रैकिंग कुकी नहीं। क्रेडेंशियल संग्रह नहीं।", consent_label:"मैं <a href='privacy.html' target='_blank' rel='noopener'>गोपनीयता नीति</a> और <a href='terms.html' target='_blank' rel='noopener'>उपयोग की शर्तें</a> से सहमत हूँ, और सहमति देता/देती हूँ कि मेरी जानकारी केवल मेरी पूछताछ का उत्तर देने के लिए उपयोग होगी।", foot_privacy_link:"गोपनीयता नीति", foot_terms_link:"उपयोग की शर्तें",
  foot_copy:"© 2026 SITI · AI द्वारा संचालित, मानव-जाँचित",
  cookie_text:"🍪 यह साइट कोई ट्रैकिंग कुकी उपयोग नहीं करती और कोई व्यक्तिगत डेटा एकत्र नहीं करती। हम केवल एक निशान रखते हैं कि आपने यह सूचना देखी।",
  cookie_btn:"समझ गया"
@@ -379,7 +379,7 @@ id:{
  privacy:"🔒 Formulir ini tidak menyimpan apa pun dan tidak pernah meminta kata sandi. Tombol hanya membuka aplikasi email Anda. Jangan pernah mengirim kata sandi atau kredensial lewat email.",
  c_direct:"Email langsung", c_global:"Kami melayani klien global — tidak terbatas satu negara.", c_resp:"Waktu respons:", c_resp2:"biasanya dalam 24 jam.",
  foot_tag:"Studio keamanan web dan pelindungan data yang dikelola AI, dibimbing praktisi independen.",
- foot_links:"Tautan", foot_priv:"Privasi", foot_priv2:"Tanpa cookie pelacak. Tidak menyimpan kredensial.",
+ foot_links:"Tautan", foot_priv:"Privasi", foot_priv2:"Tanpa cookie pelacak. Tidak menyimpan kredensial.", consent_label:"Saya setuju dengan <a href='privacy.html' target='_blank' rel='noopener'>Kebijakan Privasi</a> dan <a href='terms.html' target='_blank' rel='noopener'>Ketentuan Penggunaan</a>, dan menyetujui data saya dipakai hanya untuk membalas pertanyaan saya.", foot_privacy_link:"Kebijakan Privasi", foot_terms_link:"Ketentuan Penggunaan",
  foot_copy:"© 2026 SITI · Dikelola AI, diperiksa manusia",
  cookie_text:"🍪 Situs ini tanpa cookie pelacak dan tidak mengumpulkan data pribadi. Kami hanya menyimpan satu tanda bahwa Anda sudah melihat pesan ini.",
  cookie_btn:"Mengerti"

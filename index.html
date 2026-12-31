@@ -58,6 +58,8 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(245,248,247,.86);bac
 .hero-micro{color:var(--muted);font-size:14px;margin:-8px 0 20px}
 .hero-trust{font-size:13px;color:var(--teal-d);font-weight:600;margin:0 0 8px;line-height:1.5}
 .offer{background:#faf4e8;border:1px solid #ecd9b4;color:#6e5522;border-radius:12px;padding:12px 16px;max-width:620px;margin:0 auto 20px;font-size:15px}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin:2px 0 14px;text-align:left}
+.consent input{margin-top:3px;flex:0 0 auto}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:#2b3d3b;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;box-shadow:0 1px 2px rgba(5,34,31,.04)}
 .chip b{color:var(--gold-d)}
@@ -263,6 +265,7 @@ footer .tag2{font-size:12.5px;color:#9fb0ad;max-width:30em}
         <label for="nm" data-i18n="f_name">Name</label><input id="nm" maxlength="80" required>
         <label for="em" data-i18n="f_email">Your email</label><input id="em" type="email" maxlength="120" required>
         <label for="ms" data-i18n="f_msg">Message</label><textarea id="ms" rows="4" maxlength="1200" required data-i18n-ph="f_msg_ph" placeholder="e.g. request a security test for our shop website"></textarea>
+        <label class="consent"><input type="checkbox" id="consent" required> <span data-i18n="consent_label">I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>, and consent to my details being used only to respond to my inquiry.</span></label>
         <button class="btn" type="submit" data-i18n="f_btn">Send by email Ã¢ÂÂ</button>
       </form>
       <div class="privacy-note" data-i18n="privacy">Ã°ÂÂÂ This form stores nothing and never asks for a password. The button just opens your email app. Never send passwords or credentials by email.</div>
@@ -283,7 +286,7 @@ footer .tag2{font-size:12.5px;color:#9fb0ad;max-width:30em}
     </div>
     <div>
       <p><b style="color:#fff" data-i18n="foot_links">Links</b><br><a href="#services" data-i18n="nav_services">Services</a> ÃÂ· <a href="#proof" data-i18n="nav_proof">Proof</a> ÃÂ· <a href="#faq" data-i18n="nav_faq">FAQ</a> ÃÂ· <a href="#contact" data-i18n="nav_contact">Contact</a></p>
-      <p><b style="color:#fff" data-i18n="foot_priv">Privacy</b><br><span data-i18n="foot_priv2">No tracking cookies. No credential storage.</span></p>
+      <p><b style="color:#fff" data-i18n="foot_priv">Privacy</b><br><a href="privacy.html" data-i18n="foot_privacy_link">Privacy Policy</a> &middot; <a href="terms.html" data-i18n="foot_terms_link">Terms of Use</a><br><span data-i18n="foot_priv2">No tracking cookies. No credential storage.</span></p>
     </div>
   </div>
   <p style="margin-top:26px;color:#8a9b98;font-size:13px" data-i18n="foot_copy">ÃÂ© 2026 SITI ÃÂ· AI-operated, human-reviewed</p>
