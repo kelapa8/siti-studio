@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SITI — Web Security Testing & Data-Protection Readiness</title>
 <meta name="description" content="SITI finds security holes in your web app (VAPT/OWASP) and helps you meet data-protection rules (GDPR/PDP). AI-run, human-checked. Clear report in 48 hours.">
 <link rel="icon" href="assets/siti-ikon.svg">
@@ -113,7 +115,7 @@ footer .tag2{font-size:12.5px;color:#9fb0ad;max-width:30em}
     <a class="hide" href="#services" data-i18n="nav_services">Services</a>
     <a class="hide" href="#proof" data-i18n="nav_proof">Proof</a>
     <a class="hide" href="#faq" data-i18n="nav_faq">FAQ</a>
-    <select id="lang" aria-label="Language" onchange="setLang(this.value)">
+    <select id="lang" aria-label="Language">
       <option value="en">English</option>
       <option value="zh">中文</option>
       <option value="ja">日本語</option>
@@ -239,7 +241,7 @@ footer .tag2{font-size:12.5px;color:#9fb0ad;max-width:30em}
   <p class="lead" data-i18n="contact_lead">Tell us what you need. Messages are handled by our AI team and answered quickly.</p>
   <div class="cbox">
     <div>
-      <form id="cform" onsubmit="return sendMail(event)">
+      <form id="cform">
         <label for="nm" data-i18n="f_name">Name</label><input id="nm" maxlength="80" required>
         <label for="em" data-i18n="f_email">Your email</label><input id="em" type="email" maxlength="120" required>
         <label for="ms" data-i18n="f_msg">Message</label><textarea id="ms" rows="4" maxlength="1200" required data-i18n-ph="f_msg_ph" placeholder="e.g. request a security test for our shop website"></textarea>
@@ -271,40 +273,10 @@ footer .tag2{font-size:12.5px;color:#9fb0ad;max-width:30em}
 
 <div id="cookie">
   <p data-i18n="cookie_text">🍪 This site uses no tracking cookies and collects no personal data. We only store one flag to remember you saw this notice.</p>
-  <button class="btn" onclick="okCookie()" data-i18n="cookie_btn">Got it</button>
+  <button class="btn" id="okcookie" data-i18n="cookie_btn">Got it</button>
 </div>
 
 <script src="i18n.js"></script>
-<script>
-function applyLang(code){
-  var base=(window.I18N&&I18N.en)||{};
-  var d=Object.assign({},base,(window.I18N&&I18N[code])||{});
-  document.documentElement.lang=code;
-  document.documentElement.dir=(code==='ar')?'rtl':'ltr';
-  document.querySelectorAll('[data-i18n]').forEach(function(el){
-    var k=el.getAttribute('data-i18n'); if(d[k]!=null) el.innerHTML=d[k];
-  });
-  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
-    var k=el.getAttribute('data-i18n-ph'); if(d[k]!=null) el.setAttribute('placeholder',d[k]);
-  });
-}
-function setLang(code){try{localStorage.setItem('siti_lang',code);}catch(e){}document.getElementById('lang').value=code;applyLang(code);}
-(function(){
-  var saved=null;try{saved=localStorage.getItem('siti_lang');}catch(e){}
-  var code=saved||'en';
-  if(!(window.I18N&&I18N[code]))code='en';
-  document.getElementById('lang').value=code;applyLang(code);
-})();
-(function(){try{if(!localStorage.getItem('siti_notice'))document.getElementById('cookie').style.display='flex';}catch(e){document.getElementById('cookie').style.display='flex';}})();
-function okCookie(){try{localStorage.setItem('siti_notice','1');}catch(e){}document.getElementById('cookie').style.display='none';}
-function sendMail(e){
-  e.preventDefault();
-  var n=document.getElementById('nm').value, em=document.getElementById('em').value, m=document.getElementById('ms').value;
-  var subj=encodeURIComponent('Inquiry via SITI website — '+n);
-  var body=encodeURIComponent('Name: '+n+'\nEmail: '+em+'\n\n'+m);
-  window.location.href='mailto:setyawan.anwar.siti2026@gmail.com?subject='+subj+'&body='+body;
-  return false;
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
