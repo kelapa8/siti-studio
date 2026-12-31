@@ -48,6 +48,7 @@ section{padding:62px 0}
 h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.01em;font-weight:800;margin:0 0 10px}
 .lead{color:var(--muted);max-width:42em;margin:0 0 30px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(246px,1fr));gap:22px}
 @media(max-width:860px){.grid3{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;box-shadow:var(--shadow)}
 .card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--teal-s);color:var(--teal);font-size:22px;margin:0 0 14px}
@@ -146,13 +147,19 @@ footer .tag2{font-size:12.5px;color:#9fb0ad;max-width:30em}
 <section id="services"><div class="wrap">
   <p class="eyebrow" data-i18n="svc_eyebrow">Services</p>
   <h2 data-i18n="svc_title">What we can do for you</h2>
-  <p class="lead" data-i18n="svc_lead">Three core services. Machine-run, human-checked, and always with written permission for the target.</p>
-  <div class="grid3">
+  <p class="lead" data-i18n="svc_lead">Four services for web and mobile. Machine-run, human-checked, and always with written permission for the target.</p>
+  <div class="grid4">
     <div class="card hot">
       <div class="ico">🛡️</div>
       <h3><span data-i18n="s1_title">Web Security Test</span> <span class="tag" data-i18n="tag_top">Most popular</span></h3>
       <p data-i18n="s1_p">We test your website the way a real attacker would, then show you exactly what to fix. Findings mapped to OWASP 2021 and CWE.</p>
       <ul><li data-i18n="s1_l1">Automated scan + manual check</li><li data-i18n="s1_l2">Audit-ready report in 48 hours</li><li data-i18n="s1_l3">Only on targets you authorize</li></ul>
+    </div>
+    <div class="card">
+      <div class="ico">📱</div>
+      <h3 data-i18n="m_title">Mobile App Security Test</h3>
+      <p data-i18n="m_p">We check your Android or iOS app for insecure storage, weak crypto, hardcoded secrets, and risky permissions. Mapped to OWASP MASVS.</p>
+      <ul><li data-i18n="m_l1">Static analysis of APK / IPA</li><li data-i18n="m_l2">OWASP MASVS / Mobile Top 10</li><li data-i18n="m_l3">Clear fix guidance</li></ul>
     </div>
     <div class="card">
       <div class="ico">📋</div>
