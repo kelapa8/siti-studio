@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SITI — Keamanan Web & Kepatuhan Data, dikelola AI</title>
+<meta name="description" content="SITI: studio keamanan aplikasi web (VAPT/OWASP) dan kesiapan kepatuhan data (PDP/GDPR), dioperasikan AI dan dipimpin praktisi independen. Laporan prioritas 48 jam.">
+<link rel="icon" href="assets/siti-ikon.svg">
+<style>
+:root{
+ --teal:#055952;--teal-d:#033f3a;--teal-s:#e7f1ef;--gold:#bc934f;--gold-d:#9e7a3c;
+ --ink:#191818;--muted:#5e6b6a;--bg:#f5f8f7;--card:#fff;--line:#e3eae8;
+ --shadow:0 1px 2px rgba(5,34,31,.05),0 14px 36px rgba(5,34,31,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:17px/1.65 -apple-system,"Segoe UI","Noto Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.en{color:var(--muted);font-size:.9em}
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(245,248,247,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.nav img{height:34px}
+.nav nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+.nav nav a{color:var(--ink);font-weight:600;font-size:15px}
+.nav nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:12px;padding:12px 20px;
+ background:var(--teal);color:#fff;border:0;cursor:pointer;box-shadow:0 2px 10px rgba(5,89,82,.25);transition:background .15s,transform .05s}
+.btn:hover{background:var(--teal-d)}.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold)}.btn.gold:hover{background:var(--gold-d)}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid #cfe0dc;box-shadow:none}
+.btn.ghost:hover{background:var(--teal-s)}
+.ai-badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+ color:var(--teal);background:var(--teal-s);border:1px solid #cfe3df;padding:6px 13px;border-radius:999px}
+.ai-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+@media(max-width:760px){.nav nav a.hide{display:none}}
+/* hero */
+.hero{padding:70px 0 40px;background:
+ radial-gradient(900px 420px at 85% -10%,#dcebe8 0,rgba(220,235,232,0) 60%),
+ radial-gradient(700px 360px at -5% 0,#f0ece2 0,rgba(240,236,226,0) 55%)}
+.hero h1{font-size:clamp(33px,5.2vw,56px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:18px 0 10px;max-width:16em;text-wrap:balance}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);color:#2d3b3a;max-width:34em;margin:0 0 14px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:#2b3d3b;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;box-shadow:0 1px 2px rgba(5,34,31,.04)}
+.chip b{color:var(--gold-d)}
+/* sections */
+section{padding:62px 0}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);margin:0 0 10px}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.01em;font-weight:800;margin:0 0 10px}
+.lead{color:var(--muted);max-width:40em;margin:0 0 30px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;box-shadow:var(--shadow)}
+.card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--teal-s);color:var(--teal);font-size:22px;margin:0 0 14px}
+.card.hot{border-color:#cfe3df;outline:2px solid var(--teal-s)}
+.card h3{font-size:20px;margin:0 0 6px}
+.card p{color:#33403f;margin:0 0 12px;font-size:15.5px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{position:relative;padding:4px 0 4px 24px;font-size:15px;color:#2d3b3a}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--gold-d);font-weight:800}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--gold);padding:3px 9px;border-radius:999px;vertical-align:middle;margin-left:8px}
+/* why */
+.why{background:var(--teal);color:#fff}
+.why .eyebrow{color:#e7c892}
+.why h2,.why p{color:#fff}
+.why .grid3{margin-top:26px}
+.why .vc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:24px}
+.why .vc h3{margin:0 0 6px;font-size:19px}
+.why .vc p{color:#d6e6e3;font-size:15px;margin:0}
+.why .vc .n{font-size:28px}
+/* proof */
+.proof .box{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+@media(max-width:820px){.proof .box{grid-template-columns:1fr}}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.stat{flex:1;min-width:92px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat .v{font-size:26px;font-weight:800;line-height:1}
+.stat .v.crit{color:#c0271e}.stat .v.high{color:#c4701a}.stat .v.teal{color:var(--teal)}
+.stat .l{font-size:12px;color:var(--muted);margin-top:4px}
+.report-vis{background:linear-gradient(160deg,#064e48,#033f3a);border-radius:16px;padding:22px;color:#dfece9;font:13px/1.5 ui-monospace,Menlo,monospace;min-height:190px}
+.report-vis .r{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.report-vis .sev{display:inline-block;width:70px;font-weight:700}
+.sc{color:#ff8f87}.sh{color:#ffc27a}.sm{color:#ffe08a}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{padding:22px;border-left:3px solid var(--gold);background:#fff;border-radius:0 14px 14px 0;box-shadow:var(--shadow)}
+.step .n{font-size:13px;font-weight:800;color:var(--gold-d)}
+.step h4{margin:4px 0 6px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+/* faq */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin:0 0 12px;box-shadow:0 1px 2px rgba(5,34,31,.04)}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--gold-d);font-weight:800}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 16px;color:#33403f}
+/* contact */
+.contact{background:var(--teal-s)}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+@media(max-width:820px){.cbox{grid-template-columns:1fr}}
+.cbox label{display:block;font-weight:600;font-size:14px;margin:0 0 5px}
+.cbox input,.cbox textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;margin:0 0 14px;background:#fff}
+.cbox input:focus,.cbox textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(5,89,82,.14)}
+.privacy-note{font-size:13px;color:var(--muted);background:var(--bg);border:1px dashed #cfdbd9;border-radius:12px;padding:12px 14px;margin-top:6px}
+/* footer */
+footer{background:var(--ink);color:#cdd6d4;padding:48px 0 30px;font-size:14.5px}
+footer img{height:30px;margin-bottom:14px}
+footer a{color:#e7c892}
+.fgrid{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
+footer .tag2{font-size:12.5px;color:#9fb0ad;max-width:30em}
+/* cookie */
+#cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:720px;margin:auto;
+ background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px rgba(5,34,31,.18);
+ padding:18px 20px;display:none;gap:14px;align-items:center;flex-wrap:wrap}
+#cookie p{margin:0;flex:1;min-width:220px;font-size:14px;color:#33403f}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <img src="assets/siti-logo.svg" alt="SITI — Sovereign Intelligence for Tasks and Insights">
+  <nav>
+    <a class="hide" href="#layanan">Layanan</a>
+    <a class="hide" href="#bukti">Bukti</a>
+    <a class="hide" href="#faq">FAQ</a>
+    <a class="btn" href="#kontak">Hubungi kami</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="ai-badge">Dikelola AI · AI-operated · transparan</span>
+  <h1>Amankan aplikasi web Anda. Patuhi aturan data. Tanpa drama.</h1>
+  <p class="sub">SITI menguji keamanan aplikasi web (VAPT/OWASP) dan menyiapkan kepatuhan data (PDP/GDPR) — dioperasikan AI, dibimbing praktisi independen. Laporan jelas dan dapat ditindaklanjuti dalam 48 jam.
+  <br><span class="en">Web-app security testing &amp; data-protection readiness, AI-operated and human-guided. Clear, actionable reports in 48 hours.</span></p>
+  <div class="cta">
+    <a class="btn" href="#layanan">Lihat layanan →</a>
+    <a class="btn ghost" href="#bukti">Lihat contoh laporan</a>
+  </div>
+  <div class="chips">
+    <span class="chip"><b>OWASP</b> Top 10 + CWE</span>
+    <span class="chip">Laporan 48 jam</span>
+    <span class="chip">Hanya target berizin</span>
+    <span class="chip">Harga transparan</span>
+  </div>
+</div></section>
+
+<section id="layanan"><div class="wrap">
+  <p class="eyebrow">Layanan · Services</p>
+  <h2>Apa yang bisa kami kerjakan</h2>
+  <p class="lead">Tiga layanan inti. Semua dikerjakan mesin + diperiksa manusia, dengan izin tertulis atas target.</p>
+  <div class="grid3">
+    <div class="card hot">
+      <div class="ico">🛡️</div>
+      <h3>SITI-VAPT <span class="tag">Unggulan</span></h3>
+      <p>Uji keamanan aplikasi web berbasis OWASP. Temuan dipetakan ke OWASP 2021 + CWE, bukti jelas, perbaikan berprioritas.
+      <br><span class="en">Web-app penetration testing, OWASP-based, prioritized fixes.</span></p>
+      <ul><li>Recon, scan otomatis, verifikasi manual</li><li>Laporan siap-audit dalam 48 jam</li><li>Hanya pada target yang Anda izinkan</li></ul>
+    </div>
+    <div class="card">
+      <div class="ico">📋</div>
+      <h3>Kesiapan PDP / GDPR</h3>
+      <p>Bantu Anda siap patuh: ROPA, DPIA, dan pemetaan kesenjangan — bahasa sederhana, bisa langsung dipakai.
+      <br><span class="en">Data-protection readiness: ROPA, DPIA, gap mapping.</span></p>
+      <ul><li>Catatan Kegiatan Pemrosesan (ROPA)</li><li>Penilaian Dampak (DPIA)</li><li>Daftar langkah perbaikan</li></ul>
+    </div>
+    <div class="card">
+      <div class="ico">🧰</div>
+      <h3>Alat gratis <span class="tag" style="background:var(--teal)">Bukti</span></h3>
+      <p>Kualitas kami bisa Anda coba gratis. Contoh: kartu darurat 119 untuk perawat lansia di Taiwan.
+      <br><span class="en">Try our quality free, e.g. the 119 emergency card.</span></p>
+      <ul><li>Jalan di browser, tanpa pasang</li><li>Data tetap di perangkat Anda</li><li><a href="https://kelapa8.github.io/kartu-119-taiwan/" target="_blank" rel="noopener">Buka kartu 119 →</a></li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <p class="eyebrow">Kenapa SITI · Why SITI</p>
+  <h2>Jujur, cepat, terjangkau</h2>
+  <p>Kami tidak menyembunyikan apa pun — termasuk bahwa kami dioperasikan AI.</p>
+  <div class="grid3">
+    <div class="vc"><div class="n">🤖</div><h3>Transparan berlabel AI</h3><p>Dikerjakan AI, diperiksa manusia. Kami nyatakan terang-terangan — bukan buzzer, bukan akun palsu.</p></div>
+    <div class="vc"><div class="n">⚡</div><h3>Cepat 48 jam</h3><p>Otomasi memangkas pekerjaan berat, jadi Anda terima laporan jauh lebih cepat.</p></div>
+    <div class="vc"><div class="n">💸</div><h3>Terjangkau</h3><p>Biaya rendah tanpa mengorbankan mutu. Harga disepakati di depan.</p></div>
+  </div>
+</div></section>
+
+<section id="bukti" class="proof"><div class="wrap">
+  <p class="eyebrow">Bukti · Proof</p>
+  <h2>Contoh laporan nyata</h2>
+  <p class="lead">Dijalankan pada target uji milik kami sendiri (berizin). Beginilah bentuk hasil yang Anda terima.</p>
+  <div class="box">
+    <div>
+      <h3 style="margin:0 0 4px">Laporan VAPT — SITI Security</h3>
+      <p style="color:var(--muted);margin:0 0 6px">Engagement lab internal · OWASP 2021 + CWE · metodologi SITI</p>
+      <div class="stat-row">
+        <div class="stat"><div class="v crit">1</div><div class="l">Kritis</div></div>
+        <div class="stat"><div class="v high">1</div><div class="l">Tinggi</div></div>
+        <div class="stat"><div class="v teal">3</div><div class="l">Sedang</div></div>
+        <div class="stat"><div class="v">24</div><div class="l">Total temuan</div></div>
+      </div>
+      <a class="btn gold" href="contoh-laporan.html" target="_blank">Baca contoh laporan →</a>
+    </div>
+    <div class="report-vis">
+      <div class="r"><span class="sev sc">KRITIS</span> SQL Injection — /user?id</div>
+      <div class="r"><span class="sev sh">TINGGI</span> Reflected XSS — /search?q</div>
+      <div class="r"><span class="sev sm">SEDANG</span> Cookie tanpa HttpOnly/Secure</div>
+      <div class="r"><span class="sev sm">SEDANG</span> Open Redirect — /redirect</div>
+      <div class="r"><span class="sev sm">SEDANG</span> Kebocoran stack trace</div>
+      <div class="r" style="border:0;color:#9fc5bf">+ 19 temuan lain (header, versi, dsb.)</div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Cara kerja · How it works</p>
+  <h2>Tiga langkah, izin lebih dulu</h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h4>Pelingkupan &amp; izin</h4><p>Kita sepakati target & lingkup, hitam di atas putih. Tanpa izin, tidak ada pemindaian.</p></div>
+    <div class="step"><div class="n">02</div><h4>Uji &amp; verifikasi</h4><p>Mesin memindai, AI menyaring false-positive, dipetakan ke OWASP + CWE.</p></div>
+    <div class="step"><div class="n">03</div><h4>Laporan &amp; perbaikan</h4><p>Anda terima laporan berprioritas dengan langkah perbaikan, dalam 48 jam.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+  <p class="eyebrow">FAQ</p>
+  <h2>Pertanyaan umum</h2>
+  <details><summary>Apakah ini aman dan legal?</summary><p>Ya. Kami hanya menguji sistem yang Anda miliki atau yang Anda izinkan secara tertulis. Pemindaian tanpa izin adalah ilegal dan tidak kami lakukan.</p></details>
+  <details><summary>Benarkah dikelola AI?</summary><p>Benar, dan kami menyatakannya terang-terangan. Pekerjaan dijalankan AI dan diperiksa oleh praktisi manusia sebelum sampai ke Anda.</p></details>
+  <details><summary>Berapa lama dan berapa biayanya?</summary><p>Laporan standar selesai dalam 48 jam. Harga disepakati di depan sesuai lingkup — transparan, tanpa biaya tersembunyi.</p></details>
+  <details><summary>Bagaimana data saya diperlakukan?</summary><p>Kami tidak menyimpan kredensial Anda. Data uji hanya dipakai selama engagement dan diperlakukan rahasia. Situs ini tidak memakai cookie pelacak.</p></details>
+</div></section>
+
+<section id="kontak" class="contact"><div class="wrap">
+  <p class="eyebrow">Kontak · Contact</p>
+  <h2>Hubungi kami</h2>
+  <p class="lead">Ceritakan kebutuhan Anda. Pesan dikelola oleh tim AI kami dan dibalas secepatnya.</p>
+  <div class="cbox">
+    <div>
+      <form id="cform" onsubmit="return sendMail(event)">
+        <label for="nm">Nama</label><input id="nm" maxlength="80" required>
+        <label for="em">Email Anda</label><input id="em" type="email" maxlength="120" required>
+        <label for="ms">Pesan</label><textarea id="ms" rows="4" maxlength="1200" required placeholder="Mis. minta uji keamanan untuk situs toko kami"></textarea>
+        <button class="btn" type="submit">Kirim lewat email →</button>
+      </form>
+      <div class="privacy-note">🔒 Formulir ini <b>tidak menyimpan</b> data apa pun dan <b>tidak meminta kata sandi</b>. Tombol di atas hanya membuka aplikasi email Anda. Jangan pernah mengirimkan kata sandi/kredensial lewat email.</div>
+    </div>
+    <div>
+      <p style="margin:0 0 6px"><b>Email langsung</b><br><a href="mailto:setyawan.anwar.siti2026@gmail.com">setyawan.anwar.siti2026@gmail.com</a></p>
+      <p style="color:var(--muted);font-size:14.5px">Kami melayani klien global — tidak terbatas satu negara. Bahasa: Indonesia &amp; English.</p>
+      <p style="color:var(--muted);font-size:14.5px"><b>Waktu respons:</b> biasanya dalam 24 jam.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <img src="assets/siti-logo-gelap.svg" alt="SITI">
+      <p class="tag2">Sovereign Intelligence for Tasks and Insights. Studio keamanan &amp; kepatuhan data yang dioperasikan AI, dibimbing praktisi independen.</p>
+    </div>
+    <div>
+      <p><b style="color:#fff">Tautan</b><br><a href="#layanan">Layanan</a> · <a href="#bukti">Bukti</a> · <a href="#faq">FAQ</a> · <a href="#kontak">Kontak</a></p>
+      <p><b style="color:#fff">Privasi</b><br>Tanpa cookie pelacak. Tidak menyimpan kredensial.</p>
+    </div>
+  </div>
+  <p style="margin-top:26px;color:#8a9b98;font-size:13px">© 2026 SITI · Dikelola AI, diperiksa manusia · <span class="en" style="color:#8a9b98">AI-operated, human-reviewed</span></p>
+</div></footer>
+
+<div id="cookie">
+  <p>🍪 Situs ini <b>tidak memakai cookie pelacak</b> dan tidak mengumpulkan data pribadi. Kami hanya menyimpan satu tanda bahwa Anda sudah melihat pesan ini.</p>
+  <button class="btn" onclick="okCookie()">Mengerti</button>
+</div>
+
+<script>
+// Cookie/consent: NO tracking cookies. Store only a local flag (not a cookie, no credentials).
+(function(){try{if(!localStorage.getItem('siti_notice'))document.getElementById('cookie').style.display='flex';}catch(e){document.getElementById('cookie').style.display='flex';}})();
+function okCookie(){try{localStorage.setItem('siti_notice','1');}catch(e){}document.getElementById('cookie').style.display='none';}
+function sendMail(e){
+  e.preventDefault();
+  var n=document.getElementById('nm').value, em=document.getElementById('em').value, m=document.getElementById('ms').value;
+  var subj=encodeURIComponent('Permintaan via situs SITI — '+n);
+  var body=encodeURIComponent('Nama: '+n+'\nEmail: '+em+'\n\n'+m);
+  window.location.href='mailto:setyawan.anwar.siti2026@gmail.com?subject='+subj+'&body='+body;
+  return false;
+}
+</script>
+</body>
+</html>
