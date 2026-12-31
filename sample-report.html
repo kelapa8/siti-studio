@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample Web Security Report — SITI</title>
+<link rel="icon" href="assets/siti-ikon.svg">
+<style>
+:root{--teal:#055952;--teal-d:#033f3a;--gold:#bc934f;--gold-d:#9e7a3c;--ink:#191818;--muted:#5e6b6a;--bg:#f5f8f7;--line:#e3eae8;
+ --crit:#c0271e;--high:#c4701a;--med:#b8912f;--low:#4a7a73;--info:#6a7876}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif}
+.top{background:var(--teal);color:#fff;position:sticky;top:0;z-index:10}
+.top .w{max-width:900px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:14px}
+.top img{height:28px} .top a{margin-inline-start:auto;color:#e7c892;font-weight:700;text-decoration:none}
+main{max-width:900px;margin:26px auto;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 36px rgba(5,34,31,.08);padding:40px}
+.note{max-width:900px;margin:0 auto;padding:14px 22px;color:var(--muted);font-size:13.5px}
+.cover{text-align:center;border-bottom:3px solid var(--gold);padding-bottom:26px;margin-bottom:8px}
+.cover .k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);font-weight:800}
+.cover h1{font-size:30px;margin:10px 0 6px;letter-spacing:-.01em}
+.cover .s{color:var(--muted)}
+h2{font-size:21px;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:7px;margin:34px 0 14px}
+h3{font-size:17px;margin:22px 0 6px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--bg);font-weight:700}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;padding:2px 9px;border-radius:999px}
+.b-crit{background:var(--crit)}.b-high{background:var(--high)}.b-med{background:var(--med)}.b-low{background:var(--low)}.b-info{background:var(--info)}
+.kv{color:var(--muted);font-size:13.5px}
+.finding{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 1px 2px rgba(5,34,31,.04)}
+.finding h3{margin-top:0}
+.cvss{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:3px 8px;display:inline-block}
+pre{background:#0b2e2a;color:#dfece9;padding:12px 14px;border-radius:9px;overflow:auto;font-size:12.5px}
+blockquote{border-inline-start:3px solid var(--gold);margin:0;padding:8px 14px;background:#faf7f0;border-radius:0 8px 8px 0;color:#4a4a44}
+.confid{background:#fff6ef;border:1px solid #f0d9bf;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#7a5a2e}
+ul{padding-inline-start:20px} li{margin:3px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;margin:0 auto 40px;max-width:900px}
+</style></head>
+<body>
+<div class="top"><div class="w"><img src="assets/siti-logo-gelap.svg" alt="SITI"><a href="index.html">← Back to SITI</a></div></div>
+<p class="note">This is a <b>sample</b> report produced on <b>SITI's own authorized test target</b>, to show the format and quality you receive. It is not an assessment of any third party.</p>
+
+<main>
+  <div class="cover">
+    <div class="k">Confidential · Sample</div>
+    <h1>Web Application Security Assessment</h1>
+    <div class="s">Prepared by SITI · AI-operated, human-reviewed</div>
+  </div>
+
+  <h2>1. Document control</h2>
+  <table>
+    <tr><th>Report ID</th><td>SITI-WA-SAMPLE-001</td><th>Version</th><td>1.0 (final)</td></tr>
+    <tr><th>Assessment type</th><td>Web application security test (grey-box)</td><th>Classification</th><td>Confidential</td></tr>
+    <tr><th>Target</th><td>Internal lab (self-owned)</td><th>Testing window</th><td>Single day, agreed scope</td></tr>
+    <tr><th>Prepared by</th><td>SITI engine (automated)</td><th>Reviewed by</th><td>Independent practitioner</td></tr>
+    <tr><th>Standards referenced</th><td colspan="3">OWASP Top 10 (2021), CWE, CVSS v3.1</td></tr>
+  </table>
+
+  <div class="confid">🔒 <b>Confidentiality.</b> This document contains security-sensitive information intended only for the authorized recipient. Do not redistribute. Sensitive values (credentials, full payloads, internal addresses) are omitted from this summary edition.</div>
+
+  <h2>2. Executive summary</h2>
+  <p>SITI performed a security assessment of the in-scope web application to identify vulnerabilities that could affect the confidentiality, integrity, or availability of the application and its data. Testing combined automated scanning with manual verification, and every finding below was confirmed to remove false positives.</p>
+  <p><b>Overall risk: High.</b> The assessment identified one <b>critical</b> issue (SQL injection) that could allow full read/write access to the application database, and one <b>high</b> issue (reflected cross-site scripting) that could let an attacker run code in a victim's browser and hijack sessions. These should be remediated immediately. The remaining findings are configuration hardening items that reduce the application's resilience against common attacks.</p>
+  <h3>Findings by severity</h3>
+  <table>
+    <tr><th>Critical</th><th>High</th><th>Medium</th><th>Low</th><th>Informational</th><th>Total</th></tr>
+    <tr>
+      <td><span class="badge b-crit">1</span></td><td><span class="badge b-high">1</span></td>
+      <td><span class="badge b-med">3</span></td><td><span class="badge b-low">3</span></td>
+      <td><span class="badge b-info">16</span></td><td><b>24</b></td>
+    </tr>
+  </table>
+  <h3>Key risks in business terms</h3>
+  <ul>
+    <li><b>Customer data could be stolen or altered</b> through the database flaw (SQL injection).</li>
+    <li><b>Accounts could be hijacked</b> through the scripting flaw (XSS) combined with weak cookie settings.</li>
+    <li><b>Internal details leak</b> via verbose errors and missing hardening headers, helping attackers plan further attacks.</li>
+  </ul>
+
+  <h2>3. Scope &amp; authorization</h2>
+  <ul>
+    <li><b>In scope:</b> the single web application agreed in writing, including its public endpoints.</li>
+    <li><b>Authorization:</b> written permission from the asset owner (sample: self-owned lab). SITI never tests a target without signed authorization.</li>
+    <li><b>Out of scope:</b> denial-of-service, social engineering, physical access, and any system not named in the authorization.</li>
+  </ul>
+
+  <h2>4. Methodology</h2>
+  <p>SITI follows a five-phase method: (1) scoping &amp; authorization, (2) reconnaissance, (3) automated scanning plus targeted manual testing, (4) verification and triage, and (5) reporting. Findings are mapped to OWASP Top 10 (2021) and CWE, and rated with CVSS v3.1. Severity reflects realistic business impact, not score alone. Automated findings are manually verified before inclusion.</p>
+
+  <h2>5. Findings summary</h2>
+  <table>
+    <tr><th>ID</th><th>Finding</th><th>Severity</th><th>CVSS</th><th>OWASP / CWE</th></tr>
+    <tr><td>F-01</td><td>SQL Injection (error-based) in <code>id</code> parameter</td><td><span class="badge b-crit">Critical</span></td><td>9.8</td><td>A03 · CWE-89</td></tr>
+    <tr><td>F-02</td><td>Reflected XSS in <code>q</code> parameter</td><td><span class="badge b-high">High</span></td><td>6.1</td><td>A03 · CWE-79</td></tr>
+    <tr><td>F-03</td><td>Session cookie missing HttpOnly/Secure/SameSite</td><td><span class="badge b-med">Medium</span></td><td>5.4</td><td>A05 · CWE-1004</td></tr>
+    <tr><td>F-04</td><td>Content-Security-Policy header missing</td><td><span class="badge b-med">Medium</span></td><td>4.3</td><td>A05 · CWE-693</td></tr>
+    <tr><td>F-05</td><td>Verbose error / stack-trace disclosure</td><td><span class="badge b-med">Medium</span></td><td>5.3</td><td>A05 · CWE-209</td></tr>
+    <tr><td>F-06</td><td>Missing X-Frame-Options (clickjacking)</td><td><span class="badge b-low">Low</span></td><td>4.3</td><td>A05 · CWE-1021</td></tr>
+    <tr><td>F-07</td><td>Missing X-Content-Type-Options</td><td><span class="badge b-low">Low</span></td><td>3.1</td><td>A05 · CWE-16</td></tr>
+    <tr><td>F-08</td><td>Missing HSTS</td><td><span class="badge b-low">Low</span></td><td>3.7</td><td>A05 · CWE-319</td></tr>
+    <tr><td>F-09…F-24</td><td>Informational (Referrer-Policy, server-version disclosure, scanner detections)</td><td><span class="badge b-info">Info</span></td><td>—</td><td>A05 · CWE-200</td></tr>
+  </table>
+
+  <h2>6. Detailed findings</h2>
+
+  <div class="finding">
+    <h3>F-01 · SQL Injection (error-based) <span class="badge b-crit">Critical</span></h3>
+    <p class="kv"><span class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:N/C:H/I:H/A:H — 9.8</span> · OWASP A03:2021 Injection · CWE-89 · Asset: <code>/user</code> (<code>id</code> parameter)</p>
+    <p><b>Description.</b> The <code>id</code> parameter is placed directly into a SQL query without parameterization. A crafted value changes the query's logic and causes a database error that confirms injection.</p>
+    <p><b>Business impact.</b> An attacker can read, modify, or delete any data in the application database — including customer records — and in many setups escalate further. This is the highest-priority issue.</p>
+    <p><b>Evidence.</b></p>
+    <pre>GET /user?id=1'   →   HTTP 500, database error message returned (sqlite3 OperationalError)</pre>
+    <p><b>Reproduction.</b></p>
+    <ul><li>Send <code>GET /user?id=1'</code> and observe the database error.</li><li>Confirm logic change with a boolean test (<code>id=1 OR 1=1</code> vs <code>id=1 AND 1=2</code>).</li></ul>
+    <p><b>Remediation.</b> Use parameterized queries / prepared statements for every database call. Validate and type-cast the <code>id</code> input. Return generic errors. Apply least-privilege database accounts.</p>
+    <p class="kv"><b>References:</b> OWASP A03:2021; CWE-89; OWASP SQL Injection Prevention Cheat Sheet.</p>
+  </div>
+
+  <div class="finding">
+    <h3>F-02 · Reflected Cross-Site Scripting (XSS) <span class="badge b-high">High</span></h3>
+    <p class="kv"><span class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N — 6.1</span> · OWASP A03:2021 Injection · CWE-79 · Asset: <code>/search</code> (<code>q</code> parameter)</p>
+    <p><b>Description.</b> User input in the <code>q</code> parameter is reflected into the HTML response without output encoding, allowing script injection.</p>
+    <p><b>Business impact.</b> An attacker can run JavaScript in a victim's browser to steal session cookies, perform actions as the victim, or deface content — especially severe combined with F-03 (weak cookie flags).</p>
+    <p><b>Evidence.</b></p>
+    <pre>GET /search?q=siti&lt;xss&gt;7h1s   →   payload reflected unescaped in the page body</pre>
+    <p><b>Remediation.</b> Apply context-aware output encoding, validate input, and deploy a Content-Security-Policy (see F-04) as defense in depth.</p>
+    <p class="kv"><b>References:</b> OWASP A03:2021; CWE-79; OWASP XSS Prevention Cheat Sheet.</p>
+  </div>
+
+  <div class="finding">
+    <h3>F-03 · Session cookie missing HttpOnly / Secure / SameSite <span class="badge b-med">Medium</span></h3>
+    <p class="kv"><span class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N — 5.4</span> · OWASP A05:2021 · CWE-1004 · Asset: session cookie</p>
+    <p><b>Description.</b> The session cookie is set without <code>HttpOnly</code>, <code>Secure</code>, or <code>SameSite</code> attributes.</p>
+    <p><b>Business impact.</b> The cookie can be read by scripts (enabling session theft via XSS) and sent over unencrypted connections, increasing hijacking risk.</p>
+    <p><b>Evidence.</b></p>
+    <pre>Set-Cookie: session=lab-abc123   (no HttpOnly; no Secure; no SameSite)</pre>
+    <p><b>Remediation.</b> Set <code>HttpOnly; Secure; SameSite=Lax</code> (or <code>Strict</code>) on all session cookies.</p>
+  </div>
+
+  <div class="finding">
+    <h3>F-04 · Content-Security-Policy header missing <span class="badge b-med">Medium</span></h3>
+    <p class="kv"><span class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N — 4.3</span> · OWASP A05:2021 · CWE-693 · Asset: all responses</p>
+    <p><b>Description.</b> No Content-Security-Policy is sent, so the browser has no restriction on where scripts and content may load from.</p>
+    <p><b>Business impact.</b> Weakens defenses against XSS and content injection; a single coding mistake becomes more easily exploitable.</p>
+    <p><b>Remediation.</b> Deploy a strict CSP (start with <code>default-src 'self'</code>) and tighten per application needs.</p>
+  </div>
+
+  <div class="finding">
+    <h3>F-05 · Verbose error / stack-trace disclosure <span class="badge b-med">Medium</span></h3>
+    <p class="kv"><span class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N — 5.3</span> · OWASP A05:2021 · CWE-209 · Asset: error pages</p>
+    <p><b>Description.</b> Application errors return full stack traces to the user.</p>
+    <p><b>Business impact.</b> Leaks file paths, libraries, and internal logic that help an attacker plan further attacks.</p>
+    <p><b>Evidence.</b></p>
+    <pre>GET /debug   →   full Python traceback shown to the client</pre>
+    <p><b>Remediation.</b> Return a generic error page; log full details server-side only; disable debug mode in production.</p>
+  </div>
+
+  <h3>F-06 – F-08 · Missing hardening headers <span class="badge b-low">Low</span></h3>
+  <table>
+    <tr><th>Finding</th><th>Impact</th><th>Remediation</th></tr>
+    <tr><td>Missing X-Frame-Options (CWE-1021)</td><td>Clickjacking via iframe</td><td><code>X-Frame-Options: DENY</code> or CSP <code>frame-ancestors 'none'</code></td></tr>
+    <tr><td>Missing X-Content-Type-Options (CWE-16)</td><td>MIME-sniffing</td><td><code>X-Content-Type-Options: nosniff</code></td></tr>
+    <tr><td>Missing HSTS (CWE-319)</td><td>Protocol-downgrade risk</td><td><code>Strict-Transport-Security</code> on HTTPS</td></tr>
+  </table>
+
+  <h3>F-09 – F-24 · Informational <span class="badge b-info">Info</span></h3>
+  <p>Lower-risk observations: missing Referrer-Policy, server-version disclosure in the <code>Server</code> header, and automated scanner detections (e.g., cookie attribute notices). Address during routine hardening.</p>
+
+  <h2>7. Remediation roadmap</h2>
+  <table>
+    <tr><th>Priority</th><th>Finding(s)</th><th>Action</th><th>Effort</th></tr>
+    <tr><td><b>Now</b></td><td>F-01</td><td>Parameterize all DB queries</td><td>Low–Medium</td></tr>
+    <tr><td><b>Now</b></td><td>F-02, F-03</td><td>Output-encode + set secure cookie flags</td><td>Low</td></tr>
+    <tr><td>Next</td><td>F-04, F-05</td><td>Add CSP; disable verbose errors</td><td>Low</td></tr>
+    <tr><td>Soon</td><td>F-06…F-08</td><td>Add hardening headers</td><td>Low</td></tr>
+    <tr><td>Routine</td><td>F-09…F-24</td><td>Hygiene during normal maintenance</td><td>Low</td></tr>
+  </table>
+
+  <h2>8. Appendix</h2>
+  <h3>Tools used</h3>
+  <p>SITI orchestration engine (targeted probes), nmap (service identification), nuclei (template-based checks). All findings manually verified.</p>
+  <h3>Limitations</h3>
+  <p>Testing covered the agreed scope within the agreed window. It does not guarantee the absence of all vulnerabilities. Automated results flagged "needs verification" are confirmed manually before inclusion.</p>
+  <h3>Retest policy</h3>
+  <p>SITI offers one verification retest of the reported findings after you apply fixes, so you can confirm issues are resolved rather than starting over.</p>
+</main>
+<footer>© 2026 SITI · AI-operated, human-reviewed · Sample report on a self-owned target</footer>
+</body></html>
